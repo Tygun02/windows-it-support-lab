@@ -1,102 +1,27 @@
-# T002 – RDP Access Denied (Group Policy)
+# T002 – Remote Desktop sign-in denied by Group Policy
 
-## Issue Summary
+## Reported issue
 
-A domain user was unable to connect to a Windows 11 machine using Remote Desktop.
-
-The system returned an "Access Denied" error despite the machine being online and reachable.
-
----
-
-## Environment
-
-- Domain: LAB.local  
-- Target Machine: Windows 11 Pro (Domain Joined)  
-- Server: Windows Server 2022 Domain Controller  
-- Services: Active Directory, Group Policy, Remote Desktop  
-
----
+In this Windows support lab, a Remote Desktop connection reached the sign-in screen on `TestWin11.lab.local`. Windows then refused the remote sign-in for the `LAB\rdp.test` test account. The workstation ran Windows 11 Pro in a Windows Server 2022 Active Directory domain.
 
 ## Investigation
 
-The following troubleshooting steps were performed:
+| Check | Finding | Evidence |
+| --- | --- | --- |
+| Remote Desktop client | The workstation displayed a message about the right to sign in through Remote Desktop Services. | [Sign-in message](W4-S4-06-RDP-Access-Denied.png) |
+| Workstation Security log | Event 4625 recorded a failed sign-in for `LAB\rdp.test`. Status `0xC000015B` indicated that Windows had refused the requested logon type. | [Event Viewer details](W4-S4-07-EventViewer-LogonDenied.png) |
+| Account membership | Active Directory listed `LAB\rdp.test` as a member of `RDP_Users`. | [Test account group membership](2026-02-20-RDP-group-membership.png) |
+| Group Policy scope | `GPO_Local_Admins_IT` had an enabled link to `lab.local/Corp/Computers` and used `Domain Computers` for security filtering. | [GPO scope](W4-S4-03-GPO-Link-And-Filtering.png) |
+| User rights assignment | The GPO explicitly assigned **Deny log on through Remote Desktop Services** to `LAB\RDP_Users`. | [Configured deny right](W4-S4-04-Deny-RDP-Configured.png) |
 
-1. Verified the target machine was powered on and reachable  
-2. Confirmed Remote Desktop was enabled  
-3. Checked Windows Firewall rules for RDP  
-4. Tested connectivity using Remote Desktop Connection  
-5. Reviewed local group membership (Remote Desktop Users)  
-6. Ran Group Policy Result:
+## Diagnosis
 
-gpresult /r
+The test account belonged to the group explicitly denied remote sign-in. For a member of that group, Windows gives the deny right precedence even if another group grants the corresponding allow right. This explains why the workstation responded over RDP and then refused the sign-in. [Microsoft Learn on Remote Desktop logon rights](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/deny-log-on-through-remote-desktop-services#group-policy)
 
-7. Analysed applied Group Policy Objects affecting RDP access  
+## Policy change and validation
 
----
+On 20 February 2026, the policy editor showed the deny list cleared with **Apply** still available. A later capture from `TestWin11` showed successful computer and user policy updates. `gpresult /r` listed `GPO_Local_Admins_IT` under applied computer policies. [Deny-list edit](2026-02-20-RDP-deny-list-edit.png) · [Client policy refresh](2026-02-20-TestWin11-policy-refresh.png)
 
-## Root Cause
+A working RDP desktop for the **RDP Test** account on `TestWin11.lab.local` was captured on 12 January 2026. It establishes a baseline before the February exercise. [Working RDP session on 12 January](2026-01-12-RDP-baseline.png)
 
-A Group Policy Object (GPO) was restricting Remote Desktop access by not including the required user or group in the allowed logon settings.
-
-The policy "Allow log on through Remote Desktop Services" did not include the correct users.
-
----
-
-## Resolution
-
-The issue was resolved by modifying the Group Policy settings.
-
-Steps performed:
-
-1. Opened Group Policy Management Console  
-2. Located the relevant GPO affecting the client machine  
-3. Edited:
-- Allow log on through Remote Desktop Services  
-4. Added the appropriate user/group  
-5. Forced Group Policy update:
-
-gpupdate /force
-
-6. Re-tested Remote Desktop access  
-
----
-
-## Validation
-
-Validation steps performed:
-
-1. Re-attempted Remote Desktop connection  
-2. Successfully authenticated with the domain account  
-3. Verified full desktop session access  
-4. Confirmed policy application via:
-
-gpresult /r
-
-
-The issue was resolved successfully.
-
----
-
-## Tools Used
-
-- Remote Desktop Connection  
-- Group Policy Management Console  
-- gpresult  
-- gpupdate  
-- Local Security Policy  
-
----
-
-## Skills Demonstrated
-
-- Group Policy troubleshooting  
-- Remote Desktop access control  
-- Active Directory administration  
-- Permission analysis  
-- Structured incident documentation  
-
----
-
-## Evidence
-
-Screenshots and logs are stored in the `/evidence` directory.
+**Retest status.** The February denial and subsequent policy refresh are documented. Restoration still needs a successful sign-in by `LAB\rdp.test` on `TestWin11` after the change.
