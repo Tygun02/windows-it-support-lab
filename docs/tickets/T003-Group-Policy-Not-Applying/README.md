@@ -1,107 +1,12 @@
-# T003 – Group Policy Not Applying
+# T003 – Checking Group Policy scope on TestWin11
 
-## Issue Summary
+An expected setting was missing on the Windows 11 lab workstation. I checked the computer’s organisational unit (OU), then checked the policies that applied to the signed-in IT user.
 
-A Group Policy Object (GPO) configured on the domain controller was not applying to a domain-joined Windows 11 client.
+| Check | Result |
+| --- | --- |
+| Computer placement before the move | Active Directory showed `TESTWIN11` in the default Computers container. [Original placement](01-default-computers.png) |
+| Computer placement after the move | The computer record appeared in the Computers OU under Corp. [Updated placement](02-corp-computers.png) |
+| Policy refresh | I ran `gpupdate /force` on the workstation. The client reported successful computer and user updates. [Refresh and OU evidence, pages 11–12](https://github.com/Tygun02/help-desk-portfolio/blob/main/portfolio/Help-Desk-Scenario-Portfolio.pdf) |
+| Effective user policy | I ran `gpresult /r` and read the **User Settings** for `LAB\it.admin`. The applied list included **IT - Restrict Control Panel** and **IT - Drive Mapping**. [User policy report](03-applied-user-policies.png) |
 
-Expected settings were not reflected on the client machine after login.
-
----
-
-## Environment
-
-- Domain: LAB.local  
-- Client Machine: Windows 11 Pro (Domain Joined)  
-- Server: Windows Server 2022 Domain Controller  
-- Services: Active Directory, Group Policy  
-
----
-
-## Investigation
-
-The following troubleshooting steps were performed:
-
-1. Verified the client was joined to the domain  
-2. Checked network connectivity to the domain controller  
-3. Ran Group Policy Result:
-
-gpresult /r
-
-4. Reviewed applied and denied GPOs  
-5. Checked Organizational Unit (OU) placement of the client  
-6. Verified GPO link status and scope  
-7. Confirmed security filtering settings  
-8. Forced Group Policy update:
-
-grupdate /force
-
----
-
-## Root Cause
-
-The GPO was not applying due to incorrect scope configuration.
-
-The client machine was either:
-- located in the wrong Organizational Unit (OU), or  
-- not included in the GPO’s security filtering  
-
-As a result, the policy was not being applied to the target system.
-
----
-
-## Resolution
-
-The issue was resolved by correcting the GPO scope and targeting.
-
-Steps performed:
-
-1. Moved the client machine to the correct OU  
-2. Verified the GPO was linked to the correct OU  
-3. Updated security filtering to include the appropriate group or computer  
-4. Forced Group Policy update:
-
-gpupdate /force   
-
-5. Rebooted the client machine  
-
----
-
-## Validation
-
-Validation steps performed:
-
-1. Ran:
-
-gpresult/r
-
-2. Confirmed the GPO appeared under Applied Group Policy Objects  
-3. Verified that expected settings were applied on the client  
-4. Confirmed consistent behaviour after restart  
-
-The issue was resolved successfully.
-
----
-
-## Tools Used
-
-- Group Policy Management Console  
-- gpresult  
-- gpupdate  
-- Active Directory Users and Computers  
-- Command Prompt  
-
----
-
-## Skills Demonstrated
-
-- Group Policy troubleshooting  
-- OU and scope management  
-- Active Directory administration  
-- Policy validation and testing  
-- Structured incident documentation  
-
----
-
-## Evidence
-
-Screenshots and logs are stored in the `/evidence` directory.
+**What the checks establish.** Moving the workstation corrected its location for computer policy. The user report and Resultant Set of Policy separately confirm the IT user’s policy settings. The evidence leaves the original contribution of security filtering unresolved. [Control Panel policy, page 5](https://github.com/Tygun02/help-desk-portfolio/blob/main/portfolio/Help-Desk-Scenario-Portfolio.pdf)

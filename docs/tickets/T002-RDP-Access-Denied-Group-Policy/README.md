@@ -25,3 +25,5 @@ On 20 February 2026, the policy editor showed the deny list cleared with **Apply
 A working RDP desktop for the **RDP Test** account on `TestWin11.lab.local` was captured on 12 January 2026. It establishes a baseline before the February exercise. [Working RDP session on 12 January](2026-01-12-RDP-baseline.png)
 
 **Retest status.** The February denial and subsequent policy refresh are documented. Restoration still needs a successful sign-in by `LAB\rdp.test` on `TestWin11` after the change.
+
+For the retest, connect with that account and record the date, the remote desktop, and the results of `whoami` and `hostname` inside the session.

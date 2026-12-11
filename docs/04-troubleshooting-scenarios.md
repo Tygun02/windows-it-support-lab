@@ -1,30 +1,11 @@
-# 04 - Troubleshooting Scenarios (Ticket Style)
+# Windows support tickets
 
-Each ticket follows a support workflow:
-Reported Issue > Investigation > Resolution > Validation > Prevention/Notes.
+These cases were investigated in a Windows lab. Each ticket links to its evidence and records the result or the next test.
 
----
-
-## Ticket 001 - Domain logon fails (DNS)
-### Reported Issue
-User cannot log on with domain credentials; domain cannot be contacted.
-
-### Investigation
-- Checked client network config (ipconfig /all)
-- Verified DNS points to the Domain Controller
-- Tested name resolution (nslookup LAB.local, nslookup <DC_HOSTNAME>)
-- Confirmed DC services running (DNS/AD DS)
-
-### Resolution
-- Corrected client DNS to Domain Controller IP
-- ipconfig /flushdns
-- ipconfig /registerdns
-
-### Validation
-- Domain logon successful
-- whoami confirms domain context
-- gpresult /r confirms policies apply
-
-### Evidence (example paths)
-- docs/assets/screenshots/troubleshooting/Ticket001-ipconfig.png
-- evidence/commands/ticket001-nslookup.txt
+| Ticket | Support request | Investigation |
+| --- | --- | --- |
+| T001 | [Workstation name lookup](tickets/T001-DNS-Name-Resolution-Failure/README.md) | Compare the RDP target with the registered hostname and DNS result. |
+| T002 | [Remote Desktop sign-in denied](tickets/T002-RDP-Access-Denied-Group-Policy/README.md) | Trace a denied sign-in to account membership and the applied policy. |
+| T003 | [Group Policy scope](tickets/T003-Group-Policy-Not-Applying/README.md) | Check computer placement and the signed-in user’s applied policies. |
+| T004 | [Domain join failure](tickets/T004-Domain-Join-Failure/README.md) | Verify connectivity, the domain join and the computer record. |
+| T005 | [Printer queue error](tickets/T005-Windows-Printer-Queue-Error/README.md) | Investigate a failed test page and explain the next steps to the user. |

@@ -14,7 +14,7 @@ The goal of this project is to demonstrate practical skills used by Help Desk an
 
 Rather than just building infrastructure, this repository focuses on **diagnosing and resolving technical issues** in a structured way similar to real IT ticket workflows.
 
-Each scenario includes:
+The tickets document the following where evidence is available.
 
 - A reported issue  
 - Investigation steps  
@@ -79,12 +79,13 @@ Each issue is investigated using a structured process similar to enterprise IT s
 
 ## Example Support Scenarios
 
-| Ticket | Scenario | Description | Tools Used | Link |
-|--------|--------|------------|------------|------|
-| T001 | DNS Name Resolution Failure | Client unable to resolve domain resources | nslookup, DNS Manager | [View Ticket](docs/tickets/T001-DNS-Name-Resolution-Failure/README.md) |
-| T002 | RDP Access Denied | User blocked from remote access due to policy | Group Policy, gpresult | [View Ticket](docs/tickets/T002-RDP-Access-Denied-Group-Policy/README.md) |
-| T003 | Group Policy Not Applying | Policy not applied due to scope issue | gpresult, GPMC | [View Ticket](docs/tickets/T003-Group-Policy-Not-Applying/README.md) |
-| T004 | Domain Join Failure | Workstation unable to join domain | DNS, Event Viewer | [View Ticket](docs/tickets/T004-Domain-Join-Failure/README.md) |
+| Ticket | Support request | Investigation |
+| --- | --- | --- |
+| T001 | [Workstation name lookup](docs/tickets/T001-DNS-Name-Resolution-Failure/README.md) | Compare the RDP target with the registered hostname and DNS result. |
+| T002 | [Remote Desktop sign-in denied](docs/tickets/T002-RDP-Access-Denied-Group-Policy/README.md) | Trace a denied sign-in to account membership and the applied policy. |
+| T003 | [Group Policy scope](docs/tickets/T003-Group-Policy-Not-Applying/README.md) | Check computer placement and the signed-in user’s applied policies. |
+| T004 | [Domain join failure](docs/tickets/T004-Domain-Join-Failure/README.md) | Verify connectivity, the domain join and the computer record. |
+| T005 | [Printer queue error](docs/tickets/T005-Windows-Printer-Queue-Error/README.md) | Investigate a failed test page and explain the next steps to the user. |
 
 ---
 
