@@ -1,10 +1,16 @@
 # Windows IT Support Lab
 
-A hands-on Windows IT Support lab designed to simulate real-world Help Desk and IT Support scenarios using Windows Server 2022 and Windows 11.
+I use a Windows 11 workstation and a Windows Server 2022 domain controller to investigate first-line support requests. Each ticket links to the checks I ran and the evidence I collected.
 
-This repository focuses on troubleshooting, investigation, and resolution of common IT issues within a domain environment.
+## Support tickets
 
-The lab environment uses Active Directory, DNS, Group Policy, and PowerShell to replicate common enterprise support tasks.
+| Ticket | Support request | Investigation | Outcome |
+| --- | --- | --- | --- |
+| T001 | [Workstation name lookup](docs/tickets/T001-DNS-Name-Resolution-Failure/README.md) | Compare the RDP target with the registered hostname and DNS result. | DNS resolved `TestWin11`. The RDP connection still needs a retest. |
+| T002 | [Remote Desktop sign-in denied](docs/tickets/T002-RDP-Access-Denied-Group-Policy/README.md) | Trace a denied sign-in to account membership and the applied policy. | The deny-list edit and policy refresh are documented. A new sign-in is pending. |
+| T003 | [Group Policy scope](docs/tickets/T003-Group-Policy-Not-Applying/README.md) | Check computer placement and the signed-in user’s applied policies. | The workstation was moved to the correct OU. Two user policies were verified. |
+| T004 | [Domain join failure](docs/tickets/T004-Domain-Join-Failure/README.md) | Verify connectivity, the domain join and the computer record. | Windows confirmed the domain join, a domain user signed in and the computer appeared in AD. |
+| T005 | [Printer queue error](docs/tickets/T005-Windows-Printer-Queue-Error/README.md) | Investigate a failed test page and explain the next steps to the user. | The test page failed in the queue. The driver was identified. A fresh print test is pending. |
 
 ---
 
@@ -74,18 +80,6 @@ Each issue is investigated using a structured process similar to enterprise IT s
 5. **Remediation Steps**  
 6. **Validation and Testing**  
 7. **Documentation of Resolution**  
-
----
-
-## Example Support Scenarios
-
-| Ticket | Support request | Investigation |
-| --- | --- | --- |
-| T001 | [Workstation name lookup](docs/tickets/T001-DNS-Name-Resolution-Failure/README.md) | Compare the RDP target with the registered hostname and DNS result. |
-| T002 | [Remote Desktop sign-in denied](docs/tickets/T002-RDP-Access-Denied-Group-Policy/README.md) | Trace a denied sign-in to account membership and the applied policy. |
-| T003 | [Group Policy scope](docs/tickets/T003-Group-Policy-Not-Applying/README.md) | Check computer placement and the signed-in user’s applied policies. |
-| T004 | [Domain join failure](docs/tickets/T004-Domain-Join-Failure/README.md) | Verify connectivity, the domain join and the computer record. |
-| T005 | [Printer queue error](docs/tickets/T005-Windows-Printer-Queue-Error/README.md) | Investigate a failed test page and explain the next steps to the user. |
 
 ---
 

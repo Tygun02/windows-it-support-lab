@@ -6,7 +6,7 @@
 
 ## Investigation
 
-I selected `Test_Printer_Faulty` in **Printers & scanners**, sent a Windows test page and opened its queue. Job 2 showed **Printing, Error**. The printer settings also showed **Error**. This reproduced the symptom independently of the user’s application. [Failed test page and queue status](01-test-page-error.png)
+I selected `Test_Printer_Faulty` in **Printers & scanners**, sent a Windows test page and opened its queue. The queue recorded job 2 at 15:31 on 12 December 2025. Its status was **Printing, Error**. The printer settings also showed **Error**. This reproduced the symptom independently of the user’s application. [Failed test page and queue status](01-test-page-error.png)
 
 In Print Management, Windows identified **Generic / Text Only** as a driver in use by that queue and blocked its removal. That identifies the driver dependency. The cause of the print failure still needs testing. [Driver and affected queue](02-driver-in-use.png)
 

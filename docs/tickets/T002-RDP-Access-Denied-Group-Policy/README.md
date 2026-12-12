@@ -20,7 +20,7 @@ The test account belonged to the group explicitly denied remote sign-in. For a m
 
 ## Policy change and validation
 
-On 20 February 2026, the policy editor showed the deny list cleared with **Apply** still available. A later capture from `TestWin11` showed successful computer and user policy updates. `gpresult /r` listed `GPO_Local_Admins_IT` under applied computer policies. [Deny-list edit](2026-02-20-RDP-deny-list-edit.png) · [Client policy refresh](2026-02-20-TestWin11-policy-refresh.png)
+On 20 February 2026, the policy editor showed the deny list cleared with **Apply** still available. A later capture from `TestWin11` showed successful computer and user policy updates. The `gpresult /r` report at 15:53 was for `LAB\it.admin` on `TESTWIN11` and listed `GPO_Local_Admins_IT` under applied computer policies. [Deny-list edit](2026-02-20-RDP-deny-list-edit.png) · [Client policy refresh](2026-02-20-TestWin11-policy-refresh.png)
 
 A working RDP desktop for the **RDP Test** account on `TestWin11.lab.local` was captured on 12 January 2026. It establishes a baseline before the February exercise. [Working RDP session on 12 January](2026-01-12-RDP-baseline.png)
 
