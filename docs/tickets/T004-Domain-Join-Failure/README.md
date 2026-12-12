@@ -7,4 +7,6 @@ The workstation reported that it could not contact the domain. I checked which D
 3. I retried the domain join. Windows displayed **Welcome to the lab.local domain**. A later `whoami` on the workstation returned `lab\it.admin`. [Join confirmation and sign-in, page 10](https://github.com/Tygun02/help-desk-portfolio/blob/main/portfolio/Help-Desk-Scenario-Portfolio.pdf)
 4. I checked Active Directory Users and Computers for the `TESTWIN11` computer record. [Computer record](../T003-Group-Policy-Not-Applying/01-default-computers.png)
 
+![Windows confirms “Welcome to the lab.local domain”](domain-join-confirmation.png)
+
 **Outcome.** The workstation joined the domain and a domain user signed in. DNS was the focus of the repair. The available client screenshot shows the final DNS setting.
